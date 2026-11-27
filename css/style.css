@@ -2164,6 +2164,50 @@ a.btn.hero-button {
     padding: 16px 44px;
 }
 
+/* Variante "infos pratiques" du panneau (Petit Tonnerre Winter) : la colonne heure devient
+   un intitulé (Lieu, Horaires...) et un texte de présentation encadre la liste */
+.agenda-prog-desc {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.55;
+    max-width: 460px;
+    margin: 0 auto 22px;
+}
+
+.agenda-prog-desc--outro {
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0;
+}
+
+.agenda-prog-list--infos .agenda-prog-time {
+    flex-basis: 134px;
+    font-size: 18px;
+}
+
+.agenda-prog-label a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-transform: none;
+    letter-spacing: 0.3px;
+}
+
+.agenda-prog-label a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.agenda-prog-label a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .agenda-prog-desc { font-size: 14px; margin-bottom: 18px; }
+    .agenda-prog-list--infos .agenda-prog-time { flex-basis: 112px; font-size: 15px; }
+}
+
 /* Variante affiche + carte agenda : affiche à gauche, carte centrée verticalement à droite */
 .agenda-focus-card {
     grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
