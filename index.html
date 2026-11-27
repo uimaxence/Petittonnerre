@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=38">
+    <link rel="stylesheet" href="css/style.css?v=39">
 </head>
 <body>
     <!-- Bandeau merch : redirige vers la boutique -->
@@ -153,6 +153,14 @@
             <span class="agenda-star agenda-star-2"></span>
             <span class="agenda-star agenda-star-3"></span>
             <span class="agenda-star agenda-star-4"></span>
+            <!-- Neige qui tombe (Petit Tonnerre Winter) : à retirer hors saison -->
+            <div class="agenda-snowfall">
+                <span class="agenda-snow-layer agenda-snow-layer--far"></span>
+                <span class="agenda-snow-layer agenda-snow-layer--mid"></span>
+            </div>
+        </div>
+        <div class="agenda-snowfall agenda-snowfall--front" aria-hidden="true">
+            <span class="agenda-snow-layer agenda-snow-layer--near"></span>
         </div>
         <div class="agenda-content">
             <div class="agenda-header">
@@ -160,10 +168,11 @@
                 <h2 class="agenda-title">Petit Tonnerre Winter</h2>
                 <p class="agenda-subtitle">Petit Tonnerre revient fort avec le rendez-vous festif du marché de Noël.</p>
             </div>
-            <div class="agenda-focus">
+            <div class="agenda-focus agenda-focus--winter">
                 <a class="agenda-affiche" href="https://www.instagram.com/petit_tonnerre_production/" target="_blank" rel="noopener noreferrer" aria-label="Affiche Petit Tonnerre Winter, voir l'Instagram de Petit Tonnerre">
                     <img src="assets/img/affiche-winter-11-12.webp" width="1000" height="1416" alt="Affiche Petit Tonnerre Winter au Fabuleux Village de Santa Claus : vendredi 11 décembre, 19h00 à 20h30, DJ set Lossia, animations Niko, kiosque du Jardin du Mail à Angers" loading="lazy">
                 </a>
+                <span class="agenda-snowcap agenda-snowcap--affiche" aria-hidden="true"></span>
                 <div class="agenda-prog">
                     <div class="agenda-prog-grid" aria-hidden="true"></div>
                     <div class="agenda-prog-inner">
@@ -211,6 +220,7 @@
                         <p class="agenda-prog-desc agenda-prog-desc--outro">Venez profiter de la magie de Noël avec Petit Tonnerre !</p>
                     </div>
                 </div>
+                <span class="agenda-snowcap agenda-snowcap--prog" aria-hidden="true"></span>
             </div>
 
             <!-- Modèle archivé : focus évènement avec programme horaire + billetterie (C'est la Récré, Terra Botanica).

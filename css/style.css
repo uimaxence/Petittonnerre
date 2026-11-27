@@ -2241,6 +2241,155 @@ a.btn.hero-button {
     .agenda-prog-label { font-size: 12.5px; letter-spacing: 0.5px; }
     .agenda-prog-icon { width: 22px; height: 22px; }
 }
+
+/* Habillage hiver (Petit Tonnerre Winter) : neige posée sur l'affiche et le panneau, flocons qui tombent.
+   Hors saison : retirer la classe agenda-focus--winter, les .agenda-snowcap et les .agenda-snowfall du HTML. */
+.agenda-focus--winter > .agenda-affiche { grid-column: 1; grid-row: 1; }
+.agenda-focus--winter > .agenda-prog { grid-column: 2; grid-row: 1; }
+.agenda-focus--winter > .agenda-snowcap--affiche { grid-column: 1; grid-row: 1; }
+.agenda-focus--winter > .agenda-snowcap--prog { grid-column: 2; grid-row: 1; }
+
+/* Un peu d'air sous la neige pour que les coulures ne touchent pas la date */
+.agenda-focus--winter .agenda-prog-inner { padding-top: 44px; }
+
+/* Congère avec coulures, comme sur les blocs du titre de l'affiche (motif SVG répété) */
+.agenda-snowcap {
+    align-self: start;
+    position: relative;
+    z-index: 2;
+    height: 46px;
+    margin: -17px -8px 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='46' viewBox='0 0 220 46'%3E%3Cpath transform='translate(0 3)' fill='%23b9c6f2' d='M0 9Q16 1 34 6T70 5T104 8T140 3T176 7T204 4T220 9V23H209v7a5 5 0 0 1-10 0v-7H172v3a4 4 0 0 1-8 0v-3H139v12a5.5 5.5 0 0 1-11 0V23H97v5a4.5 4.5 0 0 1-9 0v-5H63v9a5 5 0 0 1-10 0v-9H29v4a4 4 0 0 1-8 0v-4H0Z'/%3E%3Cpath fill='%23fff' d='M0 9Q16 1 34 6T70 5T104 8T140 3T176 7T204 4T220 9V23H209v7a5 5 0 0 1-10 0v-7H172v3a4 4 0 0 1-8 0v-3H139v12a5.5 5.5 0 0 1-11 0V23H97v5a4.5 4.5 0 0 1-9 0v-5H63v9a5 5 0 0 1-10 0v-9H29v4a4 4 0 0 1-8 0v-4H0Z'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 220px 46px;
+    border-radius: 16px 16px 12px 12px;
+    transition: transform 0.25s ease;
+}
+
+.agenda-snowcap--affiche {
+    transform: rotate(-0.7deg);
+}
+
+.agenda-snowcap--prog {
+    background-position: -96px 0;
+    transform: rotate(-0.25deg);
+}
+
+/* La neige suit l'affiche quand elle se soulève au survol */
+.agenda-affiche:hover + .agenda-snowcap--affiche {
+    transform: rotate(-0.7deg) translateY(-4px);
+}
+
+/* Flocons : motifs de points répétés, translatés d'une hauteur de motif (boucle sans raccord) */
+.agenda-snowfall {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.agenda-snowfall--front {
+    z-index: 2;
+}
+
+.agenda-snow-layer {
+    position: absolute;
+    left: -30px;
+    right: -30px;
+    bottom: 0;
+    will-change: transform;
+}
+
+.agenda-snow-layer--far {
+    top: -190px;
+    opacity: 0.45;
+    background-image:
+        radial-gradient(circle at 22px 30px, #fff 0 1.2px, transparent 1.9px),
+        radial-gradient(circle at 96px 122px, #fff 0 1px, transparent 1.7px),
+        radial-gradient(circle at 150px 64px, #fff 0 1.3px, transparent 2px),
+        radial-gradient(circle at 58px 168px, #fff 0 1px, transparent 1.7px);
+    background-size: 190px 190px;
+    animation: agenda-snow-far 30s linear infinite;
+}
+
+.agenda-snow-layer--mid {
+    top: -270px;
+    opacity: 0.7;
+    background-image:
+        radial-gradient(circle at 40px 52px, #fff 0 1.9px, transparent 2.7px),
+        radial-gradient(circle at 188px 20px, #fff 0 1.6px, transparent 2.4px),
+        radial-gradient(circle at 120px 150px, #fff 0 2.1px, transparent 2.9px),
+        radial-gradient(circle at 236px 216px, #fff 0 1.7px, transparent 2.5px),
+        radial-gradient(circle at 70px 244px, #fff 0 1.5px, transparent 2.3px);
+    background-size: 270px 270px;
+    animation: agenda-snow-mid 19s linear infinite;
+}
+
+/* Premier plan : passe devant les cartes, donc peu dense pour ne pas gêner la lecture */
+.agenda-snow-layer--near {
+    top: -420px;
+    opacity: 0.85;
+    background-image:
+        radial-gradient(circle at 64px 90px, #fff 0 2.8px, transparent 3.8px),
+        radial-gradient(circle at 300px 40px, #fff 0 2.3px, transparent 3.3px),
+        radial-gradient(circle at 196px 262px, #fff 0 3.1px, transparent 4.1px),
+        radial-gradient(circle at 372px 350px, #fff 0 2.4px, transparent 3.4px);
+    background-size: 420px 420px;
+    animation: agenda-snow-near 13s linear infinite;
+}
+
+@keyframes agenda-snow-far {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, 190px, 0); }
+}
+
+@keyframes agenda-snow-mid {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, 270px, 0); }
+}
+
+@keyframes agenda-snow-near {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, 420px, 0); }
+}
+
+/* Léger balancement latéral de l'ensemble pour casser la chute rectiligne */
+.agenda-snowfall {
+    animation: agenda-snow-sway 9s ease-in-out infinite alternate;
+}
+
+.agenda-snowfall--front {
+    animation-duration: 6.5s;
+}
+
+@keyframes agenda-snow-sway {
+    from { transform: translateX(-14px); }
+    to { transform: translateX(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .agenda-snowfall,
+    .agenda-snow-layer {
+        animation: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .agenda-focus--winter > .agenda-affiche,
+    .agenda-focus--winter > .agenda-snowcap--affiche { grid-column: 1; grid-row: 1; }
+    .agenda-focus--winter > .agenda-prog,
+    .agenda-focus--winter > .agenda-snowcap--prog { grid-column: 1; grid-row: 2; }
+    .agenda-focus--winter { row-gap: 34px; }
+}
+
+@media (max-width: 768px) {
+    .agenda-snowcap {
+        height: 38px;
+        margin: -14px -6px 0;
+        background-size: 182px 38px;
+    }
+}
 /* #endregion */
 
 /* #region Page Galerie dédiée */
